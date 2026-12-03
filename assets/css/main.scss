@@ -14,3 +14,45 @@ search: false
 .home-list li { display: flex; gap: 1em; padding: 0.35em 0; font-size: 0.875em; }
 .home-list time { flex: 0 0 6.5em; color: #6f777d; font-variant-numeric: tabular-nums; }
 .home-empty { font-size: 0.8125em; color: #6f777d; }
+
+.masthead__inner-wrap {
+  max-width: none;
+  padding: 0 5.4%;
+}
+
+.masthead .greedy-nav {
+  min-height: 64px;
+  font-size: 16px;
+}
+
+.masthead .site-title {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .masthead .greedy-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    min-height: 72px;
+  }
+
+  .masthead .site-title {
+    grid-column: 1;
+    justify-self: start;
+    font-size: 24px;
+  }
+
+  .masthead .visible-links {
+    grid-column: 2;
+    justify-content: center;
+  }
+
+  .masthead .visible-links a {
+    margin: 0 24px;
+  }
+
+  .masthead .search__toggle {
+    justify-self: end;
+  }
+}

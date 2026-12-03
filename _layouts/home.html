@@ -4,7 +4,7 @@ layout: archive
 
 {{ content }}
 
-{% assign sections = "projects:프로젝트,seminar:연구실 세미나,activities:인턴 및 대외활동,study:공부·개발 기록" | split: "," %}
+{% assign sections = "projects:프로젝트,seminar:연구실 논문 세미나,study:공부·개발 기록" | split: "," %}
 
 {% for section in sections %}
   {% assign pair = section | split: ":" %}
@@ -26,10 +26,10 @@ layout: archive
   </section>
 {% endfor %}
 
-{% comment %} 네 분류에 속하지 않은 글 {% endcomment %}
+{% comment %} 주제별 분류에 속하지 않은 글 {% endcomment %}
 {% capture others %}
   {% for post in site.posts %}
-    {% unless post.categories contains "projects" or post.categories contains "seminar" or post.categories contains "activities" or post.categories contains "study" %}
+    {% unless post.categories contains "projects" or post.categories contains "seminar" or post.categories contains "study" %}
       <li>
         <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
