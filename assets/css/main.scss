@@ -5,8 +5,36 @@ search: false
 
 @charset "utf-8";
 
+$sans-serif: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+$header-font-family: "Gmarket Sans", $sans-serif;
+
+@font-face {
+  font-family: "Gmarket Sans";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+h1, h2, h3, h4, h5, h6,
+.masthead__inner-wrap,
+.masthead .site-title,
+.home-list a,
+.archive__item-title,
+.toc,
+.toc .nav__title,
+.toc .toc__menu a,
+.toc .toc__menu li ul > li a {
+  font-family: $header-font-family;
+  font-weight: 500;
+}
+
+.page__content {
+  line-height: 1.75;
+}
 
 /* 첫 화면: 주제별 날짜·제목 목록 */
 .home-section { margin-bottom: 2em; }
