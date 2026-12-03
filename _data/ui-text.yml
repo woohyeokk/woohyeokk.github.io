@@ -643,6 +643,7 @@ ko: &DEFAULT_KO
   back_to_top                : "맨 위로 이동"
 ko-KR:
   <<: *DEFAULT_KO
+  date_label                 : "날짜:"
 
 # Russian / Русский
 # -----------------

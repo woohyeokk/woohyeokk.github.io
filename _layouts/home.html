@@ -4,19 +4,43 @@ layout: archive
 
 {{ content }}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
+{% assign sections = "projects:프로젝트,seminar:연구실 세미나,activities:인턴 및 대외활동,study:공부·개발 기록" | split: "," %}
 
-{% if paginator %}
-  {% assign posts = paginator.posts %}
-{% else %}
-  {% assign posts = site.posts %}
-{% endif %}
+{% for section in sections %}
+  {% assign pair = section | split: ":" %}
+  {% assign key = pair[0] %}
+  <section class="home-section">
+    <h2 id="{{ key }}" class="archive__subtitle">{{ pair[1] }}</h2>
+    {% if site.categories[key] %}
+      <ul class="home-list">
+        {% for post in site.categories[key] %}
+          <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="home-empty">아직 글이 없습니다.</p>
+    {% endif %}
+  </section>
+{% endfor %}
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% for post in posts %}
-    {% include archive-single.html type=entries_layout %}
+{% comment %} 네 분류에 속하지 않은 글 {% endcomment %}
+{% capture others %}
+  {% for post in site.posts %}
+    {% unless post.categories contains "projects" or post.categories contains "seminar" or post.categories contains "activities" or post.categories contains "study" %}
+      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+    {% endunless %}
   {% endfor %}
-</div>
-
-{% include paginator.html %}
+{% endcapture %}
+{% assign others_text = others | strip %}
+{% if others_text != "" %}
+  <section class="home-section">
+    <h2 id="etc" class="archive__subtitle">기타</h2>
+    <ul class="home-list">{{ others_text }}</ul>
+  </section>
+{% endif %}
