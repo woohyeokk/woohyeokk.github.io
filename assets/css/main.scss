@@ -7,6 +7,7 @@ search: false
 
 $sans-serif: "Kakao Small Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 $header-font-family: "Kakao Big Sans", $sans-serif;
+$background-color: #faf9f6;
 $text-color: #000;
 $muted-text-color: #000;
 $link-color: #000;
@@ -46,19 +47,85 @@ h1, h2, h3, h4, h5, h6,
   line-height: 1.75;
 }
 
-/* Keep the left edge of the desktop list; extend the date column to the right. */
-@include breakpoint($x-large) {
-  .layout--home .archive {
-    padding-right: calc(#{$right-sidebar-width} - 3rem);
+/* A shared spacing scale keeps nearby items grouped on both layouts. */
+.layout--home,
+.layout--single {
+  --page-gutter: 16px;
+  --page-top: 32px;
+  --section-gap: 32px;
+  --title-gap: 24px;
+  --page-bottom: 24px;
+
+  @media (min-width: 768px) {
+    --page-gutter: 32px;
+    --page-top: 64px;
+    --section-gap: 48px;
+    --title-gap: 32px;
+    --page-bottom: 48px;
   }
 }
 
-.home-section {
-  margin-bottom: 2em;
+.layout--home #main,
+.layout--single #main.reading-column {
+  width: 100%;
+  padding: var(--page-top) var(--page-gutter) var(--page-bottom);
+}
+
+.layout--home #main {
+  max-width: calc(768px + 2 * var(--page-gutter));
+}
+
+.layout--home .archive,
+.reading-column .page {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.layout--home .page__title:empty {
+  display: none;
+}
+
+.home-section + .home-section {
+  margin-top: var(--section-gap);
 }
 
 .home-section .archive__subtitle {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
   font-size: calc(1rem + 1pt);
+}
+
+.layout--single .initial-content,
+.layout--single #main.reading-column,
+.reading-column .page,
+.reading-column .page__inner-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.layout--single #main.reading-column {
+  max-width: calc(36em + 2 * var(--page-gutter));
+}
+
+.reading-column .page__inner-wrap {
+  margin-top: 0;
+}
+
+.reading-column .page__title {
+  margin: 0 0 var(--title-gap);
+  line-height: 1.25;
+}
+
+.reading-column .page__content > :first-child {
+  margin-top: 0;
+}
+
+.reading-column .page__inner-wrap > footer.page__meta {
+  margin-top: auto;
+  padding-top: var(--section-gap);
 }
 
 $post-label-color: #333;
@@ -88,7 +155,7 @@ $post-label-color: #333;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     gap: 1em;
-    padding: 0.35em 0;
+    padding: 8px 0;
     font-size: calc(0.875rem + 1pt);
   }
 
@@ -114,6 +181,7 @@ $post-label-color: #333;
 }
 
 .home-empty {
+  margin: 0;
   font-size: calc(0.8125rem + 1pt);
 }
 
