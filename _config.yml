@@ -157,6 +157,7 @@ footer:
 include:
   - .htaccess
   - _pages
+  - LICENSE
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -174,7 +175,6 @@ exclude:
   - Gemfile
   - Gruntfile.js
   - gulpfile.js
-  - LICENSE
   - log
   - node_modules
   - package.json
@@ -290,5 +290,5 @@ defaults:
       read_time: true
       show_date: true
       comments: # true
-      share: true
-      related: true
+      share: false
+      related: false
