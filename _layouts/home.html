@@ -15,8 +15,8 @@ layout: archive
       <ul class="home-list">
         {% for post in site.categories[key] %}
           <li>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
           </li>
         {% endfor %}
       </ul>
@@ -31,8 +31,8 @@ layout: archive
   {% for post in site.posts %}
     {% unless post.categories contains "projects" or post.categories contains "seminar" or post.categories contains "study" %}
       <li>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
       </li>
     {% endunless %}
   {% endfor %}

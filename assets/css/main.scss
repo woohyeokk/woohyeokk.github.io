@@ -5,15 +5,26 @@ search: false
 
 @charset "utf-8";
 
-$sans-serif: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-$header-font-family: "Gmarket Sans", $sans-serif;
+$sans-serif: "Kakao Small Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+$header-font-family: "Kakao Big Sans", $sans-serif;
+$text-color: #000;
+$muted-text-color: #000;
+$link-color: #000;
+$link-color-visited: #000;
+$masthead-link-color: #000;
+$masthead-link-color-hover: #000;
 
-@font-face {
-  font-family: "Gmarket Sans";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
+$kakao-fonts: "https://cdn.jsdelivr.net/gh/kakao/kakao-font@a1786bb0b7b21a8273e42fdd94d94eed09b34fce";
+@each $size in Big, Small {
+  @each $style, $weight in (Regular: 400, Bold: 700) {
+    @font-face {
+      font-family: "Kakao #{$size} Sans";
+      src: url("#{$kakao-fonts}/Kakao-#{$size}-Sans/fonts/Kakao#{$size}Sans-#{$style}.ttf") format("truetype");
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+    }
+  }
 }
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
@@ -29,19 +40,65 @@ h1, h2, h3, h4, h5, h6,
 .toc .toc__menu a,
 .toc .toc__menu li ul > li a {
   font-family: $header-font-family;
-  font-weight: 500;
 }
 
 .page__content {
   line-height: 1.75;
 }
 
-/* 첫 화면: 주제별 날짜·제목 목록 */
-.home-section { margin-bottom: 2em; }
-.home-list { list-style: none; padding: 0; margin: 0; }
-.home-list li { display: flex; gap: 1em; padding: 0.35em 0; font-size: 0.875em; }
-.home-list time { flex: 0 0 6.5em; color: #6f777d; font-variant-numeric: tabular-nums; }
-.home-empty { font-size: 0.8125em; color: #6f777d; }
+/* Keep the left edge of the desktop list; extend the date column to the right. */
+@include breakpoint($x-large) {
+  .layout--home .archive {
+    padding-right: calc(#{$right-sidebar-width} - 3rem);
+  }
+}
+
+.home-section {
+  margin-bottom: 2em;
+}
+
+.home-section .archive__subtitle {
+  font-size: calc(1rem + 1pt);
+}
+
+.home-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1em;
+    padding: 0.35em 0;
+    font-size: calc(0.875rem + 1pt);
+  }
+
+  a {
+    justify-self: start;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  time {
+    justify-self: end;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.home-empty {
+  font-size: calc(0.8125rem + 1pt);
+}
 
 .masthead__inner-wrap {
   max-width: none;
@@ -82,5 +139,17 @@ h1, h2, h3, h4, h5, h6,
 
   .masthead .search__toggle {
     justify-self: end;
+  }
+}
+
+.layout--home .greedy-nav {
+  font-size: calc(16px + 1pt);
+}
+
+.layout--home .masthead .site-title {
+  font-size: calc(20px + 1pt);
+
+  @media (min-width: 900px) {
+    font-size: calc(24px + 1pt);
   }
 }
