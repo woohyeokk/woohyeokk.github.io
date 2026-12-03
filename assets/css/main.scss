@@ -63,13 +63,15 @@ h1, h2, h3, h4, h5, h6,
 
 $post-label-color: #333;
 
+.layout--single .page__title {
+  font-size: calc(#{$h-size-1} + 2pt);
+}
+
 .layout--single .page__title a,
-.layout--single .page__meta-date,
 .layout--single .page__date {
   color: $post-label-color;
 }
 
-.layout--single .page__meta-date time,
 .layout--single .page__date time,
 .home-list time {
   font-size: calc(1em - 1pt);
