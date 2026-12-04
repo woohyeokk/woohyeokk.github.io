@@ -5,7 +5,7 @@ categories: [seminar]
 permalink: /seminar/randaugment/
 ---
 
-2021년 11월 22일 연구실 세미나에서 Ekin D. Cubuk과 공동 저자들의 RandAugment 논문을 발표했다. [Cutout]({{ '/seminar/cutout/' | relative_url }})에서는 사진의 일부를 **얼마나 크게 가릴지**가 중요했다. 회전, 이동, 밝기 조절까지 함께 쓴다면 결정할 것이 더 많아진다. 어떤 변형을 어떤 순서로, 얼마나 강하게 적용해야 할까?
+2022년 5월 16일 연구실 세미나에서 Ekin D. Cubuk과 공동 저자들의 RandAugment 논문을 발표했다. [Cutout]({{ '/seminar/cutout/' | relative_url }})에서는 사진의 일부를 **얼마나 크게 가릴지**가 중요했다. 회전, 이동, 밝기 조절까지 함께 쓴다면 결정할 것이 더 많아진다. 어떤 변형을 어떤 순서로, 얼마나 강하게 적용해야 할까?
 
 ## 사진 한 장에 적용할 두 가지 설정
 
