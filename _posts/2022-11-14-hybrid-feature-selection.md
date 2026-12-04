@@ -35,6 +35,10 @@ permalink: /seminar/hybrid-feature-selection/
 
 그림에서는 제안 방법이 변수 선택을 하지 않은 경우와 Gain Ratio, Pearson Correlation, ReliefF를 적용한 경우보다 높은 정확도를 보였다. 필터로 탐색할 후보를 줄이고, 래퍼로 변수 조합을 평가한 결과다.
 
+## 논문의 의의
+
+이 연구는 건강 설문과 검진 항목을 고를 때 **변수 하나의 정보량과 여러 변수를 함께 썼을 때의 분류 성능을 차례로 평가**했다. 정보 이득으로 후보 수를 먼저 줄여 SVM이 비교할 조합을 좁혔고, 최종 10개 변수로 이 표본에서 전체 변수를 사용했을 때보다 높은 정확도를 얻었다. 이 결과가 뒷받침하는 것은 조사 당시의 당뇨병 여부를 분류하는 데 변수 선택이 도움이 됐다는 점이다.
+
 다음으로 확인해 볼 점은 선택된 변수 조합이 다른 표본에서도 유지되는지다. 228명의 실험 결과를 새로운 집단에 적용하려면 별도 자료에서도 성능을 평가해야 한다. 또 교차검증을 재현할 때는 변수 선택과 기준값 조정이 각 학습 폴드 안에서 이루어지는지 확인해야 평가 자료의 정보가 선택 과정에 섞이는 일을 막을 수 있다.
 
 [원 논문 정보 · A Hybrid Feature Selection Approach for Applying to Patients with Diabetes Mellitus: KNHANES 2013-2015 (NICS 2018)](https://www.researchgate.net/publication/330304117_A_Hybrid_Feature_Selection_Approach_for_Applying_to_Patients_with_Diabetes_Mellitus_KNHANES_2013-2015)

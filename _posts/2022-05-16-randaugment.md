@@ -15,7 +15,7 @@ RandAugment에서는 **N**으로 한 사진에 연속으로 적용할 변형의 
 
 <figure class="seminar-figure">
   <a href="{{ '/assets/images/seminar/randaugment/transform-example.png' | relative_url }}"><img src="{{ '/assets/images/seminar/randaugment/transform-example.png' | relative_url }}" width="545" height="454" alt="같은 건물 사진에 가로 기울이기와 자동 대비를 적용한 세 행. 강도 9, 17, 28 순으로 건물 윤곽이 더 크게 기울어진다." /></a>
-  <figcaption>세 행 모두 원본 사진과 변형 순서는 같다. 강도가 높은 맨 아래 행에서는 건물의 윤곽이 크게 기울고 사진 가장자리에 빈 공간이 드러난다. <a href="https://arxiv.org/pdf/1909.13719#page=2">Cubuk 외, 그림 1</a></figcaption>
+  <figcaption>세 행 모두 원본 사진과 변형 순서는 같다. 강도가 높은 맨 아래 행에서는 건물의 윤곽이 크게 기울고 사진 가장자리에 빈 공간이 드러난다. <a href="https://arxiv.org/pdf/1909.13719#page=3">Cubuk 외, 그림 1</a></figcaption>
 </figure>
 
 ## 작은 모델에서 찾은 강도를 그대로 써도 될까?
@@ -31,8 +31,15 @@ RandAugment에서는 **N**으로 한 사진에 연속으로 적용할 변형의 
 
 ## ImageNet에서는 어느 정도 차이가 났을까?
 
-원 논문 표 4에서 같은 ResNet-50으로 비교하면, ImageNet Top-1 정확도는 기본 학습에서 **76.3%**, RandAugment를 적용했을 때 **77.6%**였다. 가장 높은 점수를 준 클래스가 정답인 비율이 1.3%포인트 올랐다. 별도로 증강 정책을 탐색한 AutoAugment도 같은 표에서 77.6%를 기록했다.
+원 논문 표 3에서 같은 ResNet-50으로 비교하면, ImageNet Top-1 정확도는 기본 학습에서 **76.3%**, RandAugment를 적용했을 때 **77.6%**였다. 가장 높은 점수를 준 클래스가 정답인 비율이 1.3%포인트 올랐다. 별도로 증강 정책을 탐색한 AutoAugment도 같은 표에서 77.6%를 기록했다.
 
-이 비교에서 흥미로운 점은 복잡한 정책을 찾는 절차를 줄이고도 같은 정확도에 도달했다는 것이다. 새로운 데이터셋에 적용할 때 출발점으로 삼을 질문도 구체적이다. **한 사진에 변형을 몇 번 적용할지, 원래 대상을 알아볼 수 있는 범위에서 강도를 어디까지 높일지**부터 비교해 볼 수 있다.
+<figure class="seminar-figure">
+  <a href="{{ '/assets/images/seminar/randaugment/table-3.png' | relative_url }}"><img src="{{ '/assets/images/seminar/randaugment/table-3.png' | relative_url }}" width="1201" height="241" loading="lazy" alt="원 논문 표 3. ResNet-50 행의 각 칸은 Top-1 / Top-5 정확도다. AA는 AutoAugment, RA는 RandAugment다." /></a>
+  <figcaption><a href="https://arxiv.org/pdf/1909.13719#page=7">원 논문 표 3</a>. ResNet-50 행의 각 칸은 Top-1 / Top-5 정확도다. AA는 AutoAugment, RA는 RandAugment다.</figcaption>
+</figure>
+
+## 논문의 의의
+
+RandAugment는 작은 대리 과제에서 변형 조합을 미리 탐색하던 문제를, 실제 학습 과제에서 변형의 개수와 강도를 고르는 문제로 단순화했다. 이 변화가 중요한 이유는 모델의 크기와 데이터 양에 따라 잘 맞는 강도가 달라졌기 때문이다. 저자들은 후보 변형을 같은 확률로 뽑는 간단한 절차로도 여러 이미지 분류 과제에서 기존 자동 증강 기법에 견줄 성능을 얻었다.
 
 [원 논문 · RandAugment: Practical Automated Data Augmentation with a Reduced Search Space (2020)](https://arxiv.org/abs/1909.13719)
