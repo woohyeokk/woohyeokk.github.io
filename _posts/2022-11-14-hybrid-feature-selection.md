@@ -20,20 +20,17 @@ permalink: /seminar/hybrid-feature-selection/
 두 번째는 **순차 후진 선택(SBS)**이다. 남은 변수 집합에서 한 번에 하나씩 변수를 빼 보고, 그 조합으로 학습한 SVM의 분류 성능을 평가한다. 변수 하나의 점수에 더해 실제로 함께 사용할 변수 조합의 성능까지 확인하는 래퍼 단계다.
 
 <figure class="seminar-figure">
-  <a href="{{ '/assets/images/seminar/hybrid-feature-selection/selection-flow.webp' | relative_url }}"><img src="{{ '/assets/images/seminar/hybrid-feature-selection/selection-flow.webp' | relative_url }}" width="443" height="820" alt="원래 변수에서 정보 이득을 계산해 낮은 변수를 제거하고, 순차 후진 선택과 SVM 평가를 반복해 최종 변수 집합을 고르는 흐름도." /></a>
-  <figcaption>위쪽에서 후보를 먼저 줄인 뒤, 가운데 반복 구간에서 변수 조합을 바꿔 가며 SVM으로 평가한다. 발표자료에 포함된 Zheng 외의 변수 선택 흐름도.</figcaption>
+  <img src="{{ '/assets/images/diagrams/selection-flow.svg' | relative_url }}" loading="lazy" alt="정보 이득으로 변수를 거른 뒤 순차 후진 선택과 SVM 평가를 반복하는 흐름도" />
+  <figcaption>본문 설명을 바탕으로 직접 그린 흐름도. 연구 출처: <a href="https://www.researchgate.net/publication/330304117_A_Hybrid_Feature_Selection_Approach_for_Applying_to_Patients_with_Diabetes_Mellitus_KNHANES_2013-2015">Zheng 외 (NICS 2018)</a>.</figcaption>
 </figure>
 
 ## 열 개 변수를 고른 뒤의 결과
 
 연구진은 정보 이득의 기준값을 바꾸어 실험하고, 래퍼 단계를 거쳐 최종적으로 **10개 변수**를 선택했다. 발표자료에는 당화혈색소, 공복혈당, 나이, 체중, 흡연·음주 관련 항목 등이 제시돼 있다. 분류 성능은 SVM과 10겹 교차검증으로 평가했다.
 
-<figure class="seminar-figure">
-  <a href="{{ '/assets/images/seminar/hybrid-feature-selection/accuracy.webp' | relative_url }}"><img src="{{ '/assets/images/seminar/hybrid-feature-selection/accuracy.webp' | relative_url }}" width="820" height="576" loading="lazy" alt="제안 방법, 변수 선택 없음, Gain Ratio, Pearson Correlation, ReliefF의 분류 정확도 비교. 제안 방법의 막대가 가장 높다." /></a>
-  <figcaption>세로축은 분류 정확도이며 0.87부터 시작한다. 막대 높이의 차이를 볼 때 축 범위도 함께 읽어야 한다. 발표자료에 포함된 Zheng 외, 그림 4.</figcaption>
-</figure>
+정확도 비교 그래프는 [Zheng 외의 논문](https://www.researchgate.net/publication/330304117_A_Hybrid_Feature_Selection_Approach_for_Applying_to_Patients_with_Diabetes_Mellitus_KNHANES_2013-2015) 그림 4에 해당한다.
 
-그림에서는 제안 방법이 변수 선택을 하지 않은 경우와 Gain Ratio, Pearson Correlation, ReliefF를 적용한 경우보다 높은 정확도를 보였다. 필터로 탐색할 후보를 줄이고, 래퍼로 변수 조합을 평가한 결과다.
+이 비교에서 제안 방법은 변수 선택을 하지 않은 경우와 Gain Ratio, Pearson Correlation, ReliefF를 적용한 경우보다 높은 정확도를 보였다. 그래프의 세로축이 0.87부터 시작하므로, 막대 높이의 차이는 축 범위와 함께 읽어야 한다. 필터로 탐색할 후보를 줄이고, 래퍼로 변수 조합을 평가한 결과다.
 
 ## 논문의 의의
 

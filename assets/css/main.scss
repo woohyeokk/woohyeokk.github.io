@@ -256,3 +256,11 @@ $post-label-color: #333;
     line-height: 1.6;
   }
 }
+
+/* 한글이 단어 중간에서 끊기지 않게 */
+.page__title,
+.page__content,
+.home-list a {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
