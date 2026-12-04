@@ -6,8 +6,13 @@ layout: archive
 
 {% for section in site.data.navigation.main %}
   {% assign key = section.category %}
+  {% if page.list_category and page.list_category != key %}{% continue %}{% endif %}
   <section class="home-section">
-    <h2 id="{{ key }}" class="archive__subtitle">{{ section.title }}</h2>
+    {% if page.list_category %}
+      <h1 id="page-title" class="archive__subtitle">{{ section.title }}</h1>
+    {% else %}
+      <h2 id="{{ key }}" class="archive__subtitle">{{ section.title }}</h2>
+    {% endif %}
     {% if site.categories[key] %}
       <ul class="home-list">
         {% for post in site.categories[key] %}

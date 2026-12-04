@@ -1,14 +1,14 @@
 # main links
 main:
   - title: "프로젝트"
-    url: /#projects
+    url: /projects/
     category: projects
   - title: "대내외활동"
-    url: /#activities
+    url: /activities/
     category: activities
   - title: "공부·개발 기록"
-    url: /#study
+    url: /study/
     category: study
   - title: "연구실 논문 세미나"
-    url: /#seminar
+    url: /seminar/
     category: seminar

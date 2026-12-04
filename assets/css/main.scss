@@ -238,3 +238,20 @@ $post-label-color: #333;
     font-size: calc(24px + 1pt);
   }
 }
+
+.seminar-figure {
+  display: block;
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 0.75em;
+  }
+
+  figcaption {
+    font-family: $sans-serif;
+    line-height: 1.6;
+  }
+}
