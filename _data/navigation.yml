@@ -2,7 +2,13 @@
 main:
   - title: "프로젝트"
     url: /#projects
-  - title: "연구실 논문 세미나"
-    url: /#seminar
+    category: projects
+  - title: "대내외활동"
+    url: /#activities
+    category: activities
   - title: "공부·개발 기록"
     url: /#study
+    category: study
+  - title: "연구실 논문 세미나"
+    url: /#seminar
+    category: seminar
