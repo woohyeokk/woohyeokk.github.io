@@ -28,6 +28,14 @@ $kakao-fonts: "https://cdn.jsdelivr.net/gh/kakao/kakao-font@a1786bb0b7b21a8273e4
   }
 }
 
+@font-face {
+  font-family: "Lato";
+  src: url("https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHvxk.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
@@ -161,6 +169,7 @@ $post-label-color: #333;
 
   a {
     justify-self: start;
+    font-size: calc(1em - 2pt);
     max-width: 100%;
     overflow-wrap: anywhere;
     color: inherit;
@@ -176,7 +185,7 @@ $post-label-color: #333;
     justify-self: end;
     text-align: right;
     white-space: nowrap;
-    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: "Lato", Arial, sans-serif;
     font-variant-numeric: tabular-nums;
   }
 }
