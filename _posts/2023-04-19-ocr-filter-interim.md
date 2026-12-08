@@ -25,4 +25,4 @@ permalink: /projects/ocr-filter-interim/
 
 두 기능을 연결할 때는 인식한 문자열과 그 문자열이 나온 **이미지 좌표**가 함께 필요하다. 문자열만 넘기면 분류기가 비속어를 찾아도 어느 부분을 가려야 하는지 알 수 없기 때문이다. 이후에는 실제 이미지에서 읽기가 틀렸을 때 판별 결과까지 어떻게 달라지는지 확인했다.
 
-[최종 글에서 분류 성능과 모자이크 실패 사례 보기](/projects/ocr-filter-final/)
+[계획 글에서 시스템 설계와 평가 목표 보기](/projects/ocr-filter-plan/) · [최종 글에서 분류 성능과 모자이크 실패 사례 보기](/projects/ocr-filter-final/)
