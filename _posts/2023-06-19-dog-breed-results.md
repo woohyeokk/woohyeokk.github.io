@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "개 품종 분류에서 정확도와 손실은 같은 모델을 골랐을까?"
+title: "기계학습_최종"
 categories: [projects]
 permalink: /projects/dog-breed-results/
 ---
@@ -9,13 +9,15 @@ permalink: /projects/dog-breed-results/
 - **형태** 기계학습 수업 · 프로젝트 발표
 - **사용 기술** Stanford Dogs, 이미지 증강, 전이학습, DenseNet121, MobileNet, EfficientNetB0
 
-같은 개 사진을 보여 줬을 때 어떤 모델이 품종을 더 잘 구별할까? 120품종 분류 실험에서 가장 높은 테스트 정확도는 **85.91%**였다. 흥미로운 점은 정답을 가장 많이 맞힌 설정과 테스트 손실이 가장 낮은 설정이 달랐다는 것이다.
+Stanford Dogs의 120개 품종을 대상으로 DenseNet121, MobileNet, EfficientNetB0를 비교했다. 가장 높은 테스트 정확도는 배치 정규화를 추가한 DenseNet121의 **85.91%**였다. 그런데 같은 모델의 기본 설정이 테스트 손실에서는 더 낮은 값을 기록했다.
 
 ## 먼저 모든 모델에 같은 개를 보여 주기
 
 원본 사진에서 경계상자로 표시된 개 영역을 잘라 224×224픽셀로 맞췄다. 품종과 무관한 배경을 줄이고 모델들이 같은 크기의 이미지를 보도록 하기 위해서였다. 전체 데이터를 학습·검증·테스트용으로 6:2:2로 나눴고, 학습 이미지는 배치 단위로 불러와 증강했다.
 
 최종 후보는 DenseNet121, MobileNet, EfficientNetB0였다. DenseNet에서는 전이학습 적용 여부를 살펴보고, 드롭아웃을 사용하면서 배치 정규화 설정을 달리한 실험도 진행했다. 덕분에 서로 다른 모델을 비교하는 것과 같은 모델의 설정을 바꾸는 것을 나눠 볼 수 있었다.
+
+{% include figure class="project-figure" image_path="/assets/images/projects/dogs-accuracy.webp" alt="배치 정규화 추가 전후 DenseNet의 에포크별 학습·검증 정확도" caption="최종 발표의 학습 곡선. 왼쪽은 기본 설정, 오른쪽은 배치 정규화를 추가한 설정이다. 빨간 선은 학습, 파란 선은 검증 정확도다. 두 그림은 축 범위가 다르며, 별도 테스트 결과는 아래 표에 정리했다." %}
 
 ## 테스트 결과를 두 지표로 읽기
 

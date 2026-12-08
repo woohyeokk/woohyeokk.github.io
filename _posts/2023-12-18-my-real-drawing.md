@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "My Real Drawing — 손끝으로 그린 스케치를 AI 그림으로 바꾸기"
+title: "오픈소스활용"
 categories: [projects]
 permalink: /projects/my-real-drawing/
 ---
@@ -9,17 +9,24 @@ permalink: /projects/my-real-drawing/
 - **형태** 오픈소스활용 수업 · 2인 팀
 - **사용 기술** Python, OpenCV, MediaPipe Hands, Stable Diffusion img2img
 
-검지만 펴서 허공에 선을 긋고, 손을 활짝 펴면 선을 남기지 않고 다음 위치로 이동한다. 이렇게 그린 그림에 짧은 설명을 붙여 변환하면 화면 왼쪽에는 내 스케치가, 오른쪽에는 AI가 해석한 그림이 남는다. 두 결과를 나란히 볼 수 있는 웹캠 드로잉 프로그램을 만들었다.
+**My Real Drawing**은 웹캠 앞에서 손끝으로 그린 스케치를 AI 그림으로 바꾸는 프로그램이다. 검지만 펴서 선을 긋고, 손바닥을 펴면 선을 남기지 않고 이동한다. 그림에 짧은 설명을 덧붙여 변환하면 왼쪽의 내 스케치와 오른쪽의 생성 결과를 나란히 볼 수 있다.
 
 ## 검지를 옮길 때마다 선이 그어지면 곤란하다
 
 그림을 그리려면 손끝의 좌표뿐 아니라 **지금 선을 긋는 중인지** 알아야 한다. 팀은 검지만 편 손을 그리기, 손바닥을 편 상태를 이동, 주먹을 클릭으로 정했다. 그릴 때는 검지 끝을 따라가고, 이동하거나 버튼을 누를 때는 손바닥 중심을 포인터로 썼다. 덕분에 떨어진 두 점 사이에 의도치 않은 선을 긋지 않고 다음 획을 시작할 수 있다.
+
+<figure class="project-figure">
+  <video controls playsinline preload="metadata" width="496" height="496" aria-label="웹캠 앞에서 손 모양을 바꿔 획을 그린 뒤 포인터를 이동하는 시연" src="{{ '/assets/images/projects/drawing-gestures.mp4' | relative_url }}"></video>
+  <figcaption>발표 때 사용한 손동작 시연. 검지로 획을 긋다가 손바닥을 펴면 포인터가 이동해도 선이 이어지지 않는다.</figcaption>
+</figure>
 
 손 인식은 팀원과 함께 구현했다. 내가 보완한 부분은 엄지 판정이었다. 손을 기울이면 엄지가 접혔는지 한 가지 위치 조건으로 구별하기 어려웠다. 엄지 끝과 검지 끝의 상대 위치, 엄지 끝과 약지 첫 마디 사이의 거리를 함께 보고 둘 중 한 조건을 만족하면 엄지를 편 것으로 처리했다.
 
 ## 내 스케치를 생성 모델의 입력으로 쓰기
 
 내가 맡은 다른 부분은 이미지 변환이었다. 사용자가 **REAL** 버튼을 누르면 캔버스에 그린 그림과 글로 입력한 설명을 Stable Diffusion의 `img2img` API로 보낸다. 웹캠에 비친 손이나 버튼까지 그림의 일부가 되지 않도록, 변환에는 캔버스 이미지를 넘긴다. `transform.py`는 스케치를 1152×896픽셀로 맞춰 전송하고, 응답으로 받은 이미지 데이터를 디코딩한 뒤 화면 크기에 맞춘다. 오른쪽에 결과를 표시하면 어느 선이 결과에 남았는지 바로 비교할 수 있다.
+
+{% include figure class="project-figure" image_path="/assets/images/projects/drawing-snowman.webp" alt="같은 창 왼쪽의 눈사람 스케치와 오른쪽의 이미지 생성 결과" caption="최종 시연 화면. 스케치의 파란 모자와 주황색 코는 생성 결과에도 남고, 눈사람 주위에는 가지와 나무가 더해졌다." %}
 
 팀원은 OpenCV 화면과 버튼, 기능 병합과 최적화를 맡았고 나는 발표자료도 만들었다. 각자 브랜치에서 작업하고 변경 내용을 적은 풀 리퀘스트를 서로 확인한 뒤 병합했다.
 

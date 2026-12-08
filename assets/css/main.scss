@@ -249,10 +249,11 @@ $post-label-color: #333;
   }
 }
 
-.seminar-figure {
+.seminar-figure,
+.project-figure {
   display: block;
 
-  img {
+  img, video {
     display: block;
     width: auto;
     max-width: 100%;
