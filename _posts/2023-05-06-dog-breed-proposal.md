@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/dog-breed-proposal/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2023년 1학기 · 제안서 일정 4.26–6.19
 - **형태** 기계학습 수업 · 프로젝트 제안
 - **사용 기술** Stanford Dogs, 합성곱 신경망(CNN) 구조 비교

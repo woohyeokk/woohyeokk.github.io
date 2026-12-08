@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/fpga-elevator/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2022.10.31–12.20
 - **형태** 임베디드소프트웨어 수업 · 4인 팀
 - **사용 기술** Verilog HDL, FPGA, 스테핑 모터, 버튼, 7세그먼트 표시기

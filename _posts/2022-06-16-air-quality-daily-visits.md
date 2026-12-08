@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/air-quality-daily-visits/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2022년 1학기 · 6월 16일 발표
 - **형태** 인공지능 수업 · 개인 프로젝트
 - **사용 기술** Python, pandas, scikit-learn, 랜덤 포레스트

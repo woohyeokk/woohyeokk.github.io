@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/dog-breed-results/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2023년 1학기 · 6월 최종 발표
 - **형태** 기계학습 수업 · 프로젝트 발표
 - **사용 기술** Stanford Dogs, 이미지 증강, 전이학습, DenseNet121, MobileNet, EfficientNetB0

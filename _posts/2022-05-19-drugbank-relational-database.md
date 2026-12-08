@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/drugbank-relational-database/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2022.04.25–06.21
 - **형태** 데이터베이스시스템 수업 · 개인 프로젝트
 - **사용 기술** Python, ElementTree, pandas, MySQL, MySQL Workbench

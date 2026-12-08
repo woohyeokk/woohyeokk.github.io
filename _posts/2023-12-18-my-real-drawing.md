@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/my-real-drawing/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2023.10.30–12.22
 - **형태** 오픈소스활용 수업 · 2인 팀
 - **사용 기술** Python, OpenCV, MediaPipe Hands, Stable Diffusion img2img

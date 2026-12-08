@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/ocr-filter-interim/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2023.03.02–06.22 · 4월 중간 발표
 - **형태** 컴퓨터공학종합프로젝트(캡스톤디자인2) · 2인 팀
 - **사용 기술** Python, 한글 폰트 렌더링, GAN, 텍스트 분류

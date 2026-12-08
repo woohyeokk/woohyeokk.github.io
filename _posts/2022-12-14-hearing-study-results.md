@@ -5,8 +5,6 @@ categories: [projects]
 permalink: /projects/hearing-study-results/
 ---
 
-이 글은 2026년 12월에 정리했다.
-
 - **활동 기간** 2022년 2학기 · 12월 최종 발표
 - **형태** 컴퓨터공학종합프로젝트(캡스톤디자인1) · 2인 팀
 - **사용 기술** 선형회귀, 다층 퍼셉트론(MLP), 평균절대오차(MAE)
