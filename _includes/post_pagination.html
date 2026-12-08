@@ -1,14 +1,42 @@
-{% if page.previous or page.next %}
-  <nav class="pagination">
-    {% if page.previous %}
-      <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
-    {% else %}
-      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+{% if page.collection == 'posts' %}
+  {% for section in site.data.navigation.main %}
+    {% unless page.categories contains section.category %}{% continue %}{% endunless %}
+    {% assign posts = site.categories[section.category] %}
+    {% assign page_size = 5 %}
+    {% for entry in posts %}
+      {% if entry.url == page.url %}
+        {% assign current_group = forloop.index0 | divided_by: page_size %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    <nav class="category-posts" aria-label="{{ section.title | escape }} 카테고리 글" data-page-size="{{ page_size }}">
+      <div class="category-posts__header">
+        <span>이 블로그 <strong>{{ section.title | escape }}</strong> 카테고리 글</span>
+        <a href="{{ section.url | relative_url }}" aria-label="{{ section.title | escape }} 전체글 보기">전체글 보기</a>
+      </div>
+      <ul class="category-posts__list">
+        {% for entry in posts %}
+          {% assign group = forloop.index0 | divided_by: page_size %}
+          <li{% unless group == current_group %} hidden{% endunless %}>
+            <a href="{{ entry.url | relative_url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title | escape }}</a>
+            <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%Y.%m.%d" }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="category-posts__footer">
+        {% if posts.size > page_size %}
+          <div class="category-posts__controls" hidden>
+            <button type="button" data-prev aria-label="이전 글 목록">‹ 이전</button>
+            <button type="button" data-next aria-label="다음 글 목록">다음 ›</button>
+            <span class="screen-reader-text" role="status"></span>
+          </div>
+        {% endif %}
+        <a class="category-posts__top" href="#top" aria-label="페이지 맨 위로">▴ TOP</a>
+      </div>
+    </nav>
+    {% if posts.size > page_size %}
+      <script defer src="{{ '/assets/js/category-posts.js' | relative_url }}"></script>
     {% endif %}
-    {% if page.next %}
-      <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
-    {% else %}
-      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
-    {% endif %}
-  </nav>
+    {% break %}
+  {% endfor %}
 {% endif %}
