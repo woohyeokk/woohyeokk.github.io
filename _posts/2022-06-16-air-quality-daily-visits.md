@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "인공지능"
+title: "대기질로 일별 우울증 진료 환자 수 구간 분류하기"
 categories: [projects]
 permalink: /projects/air-quality-daily-visits/
 ---

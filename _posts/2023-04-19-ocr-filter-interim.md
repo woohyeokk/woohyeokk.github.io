@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "컴퓨터공학종합프로젝트(캡스톤디자인2)_중간"
+title: "OCR 기반 비속어 탐지와 모자이크_중간"
 categories: [projects]
 permalink: /projects/ocr-filter-interim/
 ---

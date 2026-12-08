@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "데이터베이스시스템"
+title: "DrugBank XML을 관계형 데이터베이스로 변환하기"
 categories: [projects]
 permalink: /projects/drugbank-relational-database/
 ---

@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "오픈소스활용"
+title: "My Real Drawing — 손동작 스케치로 AI 이미지 만들기"
 categories: [projects]
 permalink: /projects/my-real-drawing/
 ---

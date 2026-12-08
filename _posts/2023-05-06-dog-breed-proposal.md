@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "기계학습_계획"
+title: "개 사진으로 120개 품종 분류하기_계획"
 categories: [projects]
 permalink: /projects/dog-breed-proposal/
 ---

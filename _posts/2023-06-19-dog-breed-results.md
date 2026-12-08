@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "기계학습_최종"
+title: "개 사진으로 120개 품종 분류하기_최종"
 categories: [projects]
 permalink: /projects/dog-breed-results/
 ---

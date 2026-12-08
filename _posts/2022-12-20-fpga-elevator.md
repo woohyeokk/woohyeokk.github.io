@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "임베디드소프트웨어"
+title: "FPGA로 구현한 2층 엘리베이터 조작반"
 categories: [projects]
 permalink: /projects/fpga-elevator/
 ---

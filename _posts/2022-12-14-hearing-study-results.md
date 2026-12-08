@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "컴퓨터공학종합프로젝트(캡스톤디자인1)_최종"
+title: "순음청력검사로 어음청취역치와 쾌적역치 예측하기_최종"
 categories: [projects]
 permalink: /projects/hearing-study-results/
 ---
