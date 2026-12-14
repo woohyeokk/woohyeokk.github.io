@@ -97,7 +97,7 @@ instagram-analyzer/
 
 가장 신경 쓴 부분은 `.gitignore`다. 원래 Python 템플릿 맨 아래에 실제 데이터와 비밀 정보가 저장될 경로를 따로 묶어 추가했다.
 
-```gitignore
+```text
 # === instagram-analyzer: 실제 데이터와 비밀 정보는 절대 커밋하지 않는다 ===
 data/
 *.db
