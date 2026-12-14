@@ -3,9 +3,6 @@ layout: single
 title: "개 사진으로 120개 품종 분류하기_계획"
 categories: [projects]
 permalink: /projects/dog-breed-proposal/
-series: dog-breed
-series_part: 1
-series_label: "계획"
 ---
 
 - **활동 기간** 2023년 1학기 · 제안서 일정 4.26–6.19

@@ -3,9 +3,6 @@ layout: single
 title: "순음청력검사로 어음청취역치와 쾌적역치 예측하기_최종"
 categories: [projects]
 permalink: /projects/hearing-study-results/
-series: hearing-study
-series_part: 3
-series_label: "최종"
 ---
 
 - **활동 기간** 2022년 2학기 · 12월 최종 발표

@@ -3,9 +3,6 @@ layout: single
 title: "OCR 기반 비속어 탐지와 모자이크_중간"
 categories: [projects]
 permalink: /projects/ocr-filter-interim/
-series: ocr-filter
-series_part: 2
-series_label: "중간"
 ---
 
 - **활동 기간** 2023.03.02–06.22 · 4월 중간 발표
