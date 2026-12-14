@@ -3,6 +3,9 @@ layout: single
 title: "0. 인스타그램 팔로우·교류 분석 프로그램 — 기획"
 categories: [study]
 permalink: /study/instagram-analyzer-00-plan/
+series: instagram-analyzer
+series_part: 0
+series_label: "기획"
 ---
 
 - **시작** 2026.12.06

@@ -3,6 +3,9 @@ layout: single
 title: "개 사진으로 120개 품종 분류하기_최종"
 categories: [projects]
 permalink: /projects/dog-breed-results/
+series: dog-breed
+series_part: 2
+series_label: "최종"
 ---
 
 - **활동 기간** 2023년 1학기 · 6월 최종 발표

@@ -3,6 +3,9 @@ layout: single
 title: "순음청력검사로 어음청취역치와 쾌적역치 예측하기_계획"
 categories: [projects]
 permalink: /projects/hearing-study-plan/
+series: hearing-study
+series_part: 1
+series_label: "계획"
 ---
 
 - **활동 기간** 2022년 2학기 · 9월 연구계획

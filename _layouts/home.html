@@ -14,12 +14,33 @@ layout: archive
       <h2 id="{{ key }}" class="archive__subtitle">{{ section.title }}</h2>
     {% endif %}
     {% if site.categories[key] %}
+      {% assign shown_series = "|" %}
       <ul class="home-list">
         {% for post in site.categories[key] %}
-          <li>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-          </li>
+          {% if post.series %}
+            {% capture series_mark %}|{{ post.series }}|{% endcapture %}
+            {% if shown_series contains series_mark %}{% continue %}{% endif %}
+            {% assign shown_series = shown_series | append: post.series | append: "|" %}
+            {% assign series_info = site.data.series[post.series] %}
+            {% assign series_posts = site.categories[key] | where: "series", post.series | sort: "series_part" %}
+            {% assign first_post = series_posts.first %}
+            {% assign start_year = first_post.date | date: "%Y" %}
+            {% assign end_year = post.date | date: "%Y" %}
+            <li class="home-list__series">
+              <a href="{{ first_post.url | relative_url }}">{{ series_info.title | default: post.series }}</a>
+              <time datetime="{{ first_post.date | date: '%Y-%m-%d' }}">{{ first_post.date | date: "%Y.%m.%d" }}{% if series_posts.size > 1 %} – {% if start_year == end_year %}{{ post.date | date: "%m.%d" }}{% else %}{{ post.date | date: "%Y.%m.%d" }}{% endif %}{% endif %}</time>
+              <ol class="series-steps" aria-label="{{ series_info.title | default: post.series | escape }} 글 {{ series_posts.size }}편">
+                {% for entry in series_posts %}
+                  <li><a href="{{ entry.url | relative_url }}">{{ entry.series_label | default: entry.title }}</a></li>
+                {% endfor %}
+              </ol>
+            </li>
+          {% else %}
+            <li>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     {% else %}

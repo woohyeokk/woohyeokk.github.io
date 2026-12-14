@@ -3,6 +3,9 @@ layout: single
 title: "OCR 기반 비속어 탐지와 모자이크_최종"
 categories: [projects]
 permalink: /projects/ocr-filter-final/
+series: ocr-filter
+series_part: 3
+series_label: "최종"
 ---
 
 - **활동 기간** 2023.03.02–06.22 · 6월 최종 발표

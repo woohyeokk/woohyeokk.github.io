@@ -3,6 +3,9 @@ layout: single
 title: "OCR 기반 비속어 탐지와 모자이크_계획"
 categories: [projects]
 permalink: /projects/ocr-filter-plan/
+series: ocr-filter
+series_part: 1
+series_label: "계획"
 ---
 
 - **활동 기간** 2023.03.02–06.22 · 연구계획서 제출 2023.03.14

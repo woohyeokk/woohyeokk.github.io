@@ -3,6 +3,9 @@ layout: single
 title: "1. 인스타그램 팔로우·교류 분석 프로그램 — 개발 환경과 저장소 준비"
 categories: [study]
 permalink: /study/instagram-analyzer-01-setup/
+series: instagram-analyzer
+series_part: 1
+series_label: "개발 환경 준비"
 ---
 
 - **사용 도구** Python 3.12, Git, GitHub Desktop, Claude Code, Streamlit

@@ -1,0 +1,25 @@
+{% if page.series %}
+  {% assign series_info = site.data.series[page.series] %}
+  {% assign series_posts = site.posts | where: "series", page.series | sort: "series_part" %}
+  {% for entry in series_posts %}
+    {% if entry.url == page.url %}{% assign series_index = forloop.index %}{% endif %}
+  {% endfor %}
+  <nav class="series-box" aria-label="시리즈 글 목록">
+    <p class="series-box__head">
+      <span class="series-box__tag">시리즈</span>
+      <strong>{{ series_info.title | default: page.series | escape }}</strong>
+      <span class="series-box__count">{{ series_index }} / {{ series_posts.size }}</span>
+    </p>
+    <ol class="series-box__list">
+      {% for entry in series_posts %}
+        <li>
+          {% if entry.url == page.url %}
+            <span class="series-box__step" aria-current="page">{{ entry.series_label | default: entry.title | escape }}<time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%Y.%m.%d" }}</time></span>
+          {% else %}
+            <a class="series-box__step" href="{{ entry.url | relative_url }}">{{ entry.series_label | default: entry.title | escape }}<time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%Y.%m.%d" }}</time></a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}
