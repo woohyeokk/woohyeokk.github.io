@@ -406,6 +406,19 @@ $post-label-color: #333;
   display: none;
 }
 
+/* 모바일에서 ☰ 메뉴를 열 때 페이지를 덮는 막. 원래는 밝은 배경색이라 눈부셔서 어두운 반투명으로 바꾼다. */
+.greedy-nav__toggle::before {
+  background: #000;
+}
+
+.greedy-nav__toggle.close::before {
+  opacity: 0.3;
+}
+
+html[data-theme="dark"] .greedy-nav__toggle.close::before {
+  opacity: 0.55;
+}
+
 $dark-bg: #1c1b19;
 $dark-surface: #24221f;
 $dark-code-bg: #2c2a27;
