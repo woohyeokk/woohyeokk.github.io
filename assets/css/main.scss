@@ -365,3 +365,174 @@ $post-label-color: #333;
   padding: 0.45em 0;
   font-size: 0.85em;
 }
+
+/* ==========================================================================
+   다크 모드
+   기본은 기기 설정을 따르고, 상단 버튼으로 바꾼 값은 브라우저에 저장한다.
+   ========================================================================== */
+
+.masthead__menu {
+  position: relative;
+}
+
+.masthead .greedy-nav {
+  margin-right: 2.75rem;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.theme-toggle__to-light {
+  display: none;
+}
+
+$dark-bg: #1c1b19;
+$dark-surface: #24221f;
+$dark-code-bg: #2c2a27;
+$dark-heading: #ece8e0;
+$dark-text: #ddd8cf;
+$dark-muted: #a8a299;
+$dark-faint: #6f6a63;
+$dark-line: #3a3733;
+$dark-line-strong: #57534d;
+$dark-figure-bg: #f3f1ec;
+
+@mixin dark-theme {
+  color-scheme: dark;
+  background: $dark-bg;
+
+  body {
+    background: $dark-bg;
+    color: $dark-text;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .page__title,
+  .page__title a,
+  .archive__subtitle,
+  .masthead .site-title,
+  .greedy-nav a,
+  .greedy-nav button,
+  .theme-toggle {
+    color: $dark-heading;
+  }
+
+  a,
+  a:visited,
+  a:hover {
+    color: $dark-heading;
+  }
+
+  .page__content a {
+    text-decoration-color: #8a847b;
+  }
+
+  .theme-toggle__to-dark { display: none; }
+  .theme-toggle__to-light { display: inline-block; }
+
+  .masthead,
+  .greedy-nav,
+  .greedy-nav .hidden-links {
+    background: $dark-bg;
+    border-color: $dark-line;
+  }
+
+  .greedy-nav .hidden-links::before { border-color: $dark-line transparent; }
+  .greedy-nav .hidden-links::after { border-color: $dark-bg transparent; }
+  .greedy-nav .hidden-links a:hover { background: $dark-code-bg; color: $dark-heading; }
+  .greedy-nav .visible-links a::before { background: $dark-heading; }
+
+  .greedy-nav__toggle .navicon,
+  .greedy-nav__toggle .navicon::before,
+  .greedy-nav__toggle .navicon::after {
+    background: $dark-heading;
+  }
+
+  hr,
+  .home-section .archive__subtitle {
+    border-color: $dark-line;
+  }
+
+  .home-list,
+  .layout--single .page__title a,
+  .layout--single .page__date,
+  .page__meta,
+  .page__taxonomy {
+    color: $dark-text;
+  }
+
+  .home-list time,
+  .page__date time {
+    color: $dark-muted;
+  }
+
+  table { color: $dark-text; }
+  thead { border-color: $dark-line-strong; background: $dark-surface; }
+  td, th { border-color: $dark-line; }
+
+  .page__content :not(pre) > code {
+    background: $dark-code-bg;
+    color: $dark-heading;
+  }
+
+  div.highlighter-rouge,
+  figure.highlight {
+    border: 1px solid $dark-line;
+  }
+
+  /* 투명 배경 그림도 글자가 보이도록 그림 뒤에 밝은 바탕을 깐다. */
+  .page__content img {
+    background: $dark-figure-bg;
+    border-radius: 4px;
+  }
+
+  figcaption { color: #b9b3a9; }
+  blockquote { border-color: $dark-line-strong; color: #c9c3b9; }
+
+  .category-posts { color: $dark-text; }
+  .category-posts__header { border-color: $dark-line-strong; }
+  .category-posts__list li { border-color: $dark-line; }
+  .category-posts__list time { color: $dark-muted; }
+  .category-posts__controls button:disabled { color: $dark-faint; }
+
+  .page__footer {
+    background: $dark-bg;
+    color: $dark-muted;
+    border-color: $dark-line;
+  }
+
+  .search-content { background: $dark-bg; }
+  .search-content input { background: $dark-surface; color: $dark-heading; }
+}
+
+html[data-theme="dark"] {
+  @include dark-theme;
+}
+
+/* 스크립트가 꺼진 경우에도 기기 설정을 따른다. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    @include dark-theme;
+  }
+}
+

@@ -1,1 +1,62 @@
 <!-- Custom head snippets -->
+
+<!-- 다크 모드: 저장한 선택이 있으면 그것을, 없으면 기기 설정을 따른다. -->
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var key = "theme";
+    var root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    function saved() {
+      try {
+        var value = localStorage.getItem(key);
+        return value === "light" || value === "dark" ? value : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function system() {
+      return media && media.matches ? "dark" : "light";
+    }
+
+    function updateButton() {
+      var button = document.querySelector(".theme-toggle");
+      if (!button) return;
+      var label = root.getAttribute("data-theme") === "dark" ? "밝은 모드로 바꾸기" : "다크 모드로 바꾸기";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    }
+
+    function apply() {
+      root.setAttribute("data-theme", saved() || system());
+      updateButton();
+    }
+
+    apply();
+
+    if (media) {
+      var onSystemChange = function () {
+        if (!saved()) apply();
+      };
+      if (media.addEventListener) media.addEventListener("change", onSystemChange);
+      else if (media.addListener) media.addListener(onSystemChange);
+    }
+
+    document.addEventListener("DOMContentLoaded", updateButton);
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest && event.target.closest(".theme-toggle");
+      if (!button) return;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try {
+        // 기기 설정과 같은 쪽을 고르면 저장을 지워 다시 기기 설정을 따른다.
+        if (next === system()) localStorage.removeItem(key);
+        else localStorage.setItem(key, next);
+      } catch (e) {}
+      root.setAttribute("data-theme", next);
+      updateButton();
+    });
+  })();
+</script>
