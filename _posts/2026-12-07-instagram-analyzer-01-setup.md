@@ -5,8 +5,9 @@ categories: [study]
 permalink: /study/instagram-analyzer-01-setup/
 ---
 
-- **사용 도구** Python 3.12, Git, GitHub Desktop, Claude Code, Streamlit
-- **이전 글** [0. 기획]({{ '/study/instagram-analyzer-00-plan/' | relative_url }})
+- **시리즈** [인스타그램 팔로우·교류 분석 프로그램]({{ '/study/instagram-analyzer-00-plan/' | relative_url }})
+- **이번 단계** 개발 환경과 저장소 준비
+- **사용 기술** Python 3.12, Git, GitHub Desktop, Claude Code, Streamlit
 
 [기획 글]({{ '/study/instagram-analyzer-00-plan/' | relative_url }})에서 프로그램은 Python으로 만들고, 화면은 Streamlit으로 보여주기로 정했다. 이번에는 코드를 쓰기 전 단계로, PC에 개발 도구를 설치하고 코드 저장소를 만든 뒤 빈 화면 하나를 띄우는 데까지 진행했다.
 
