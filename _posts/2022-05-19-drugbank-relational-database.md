@@ -8,6 +8,7 @@ permalink: /projects/drugbank-relational-database/
 - **활동 기간** 2022.04.25–06.21
 - **형태** 데이터베이스시스템 수업 · 개인 프로젝트
 - **사용 기술** Python, ElementTree, pandas, MySQL, MySQL Workbench
+- **데이터** [DrugBank](https://go.drugbank.com/) 약물 데이터베이스 XML. 이 글에는 테이블 구조와 ERD만 실었다.
 
 DrugBank의 약물 정보를 XML에서 읽어 MySQL 테이블 다섯 개로 옮겼다. 설계하면서 가장 오래 들여다본 것은 한 행이 무엇을 뜻하는지였다. 약물 하나에 동의어가 여러 개이고, 논문 한 편이 여러 약물에 연결될 수 있기 때문이다.
 
