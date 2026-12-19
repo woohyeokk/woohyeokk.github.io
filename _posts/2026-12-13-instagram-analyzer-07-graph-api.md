@@ -119,7 +119,7 @@ def redact(value: Any, token: str) -> Any:
 
 화면 왼쪽 메뉴에 **설정** 페이지를 더했다. 토큰을 붙여넣고 "저장하고 연결 확인"을 누르면, 토큰에 할당된 인스타그램 계정을 찾아 보고 찾았을 때만 저장한다. 할당된 계정이 없거나 둘 이상이면 저장하지 않는다. "토큰 삭제"는 이 PC의 파일만 지운다. 토큰 자체를 끊으려면 Meta 대시보드에서 해야 한다는 안내도 함께 적었다.
 
-{% include figure class="project-figure" image_path="/assets/images/study/instagram-analyzer/graph-settings.webp" alt="설정 화면. 연결 상태에 토큰 저장됨, 저장 시각, 연결된 계정 @example_me가 보이고, 아래에 토큰 삭제 버튼과 액세스 토큰 입력칸, 저장하고 연결 확인 버튼이 있다" caption="설정 화면(가짜 데이터). 토큰 값은 어디에도 보이지 않는다." %}
+{% include figure class="project-figure" image_path="/assets/images/study/instagram-analyzer/graph-settings.webp" alt="설정 화면. 연결 상태에 토큰 저장됨과 연결된 계정 @example_me가 보이고, 아래에 토큰 삭제 버튼과 액세스 토큰 입력칸, 저장하고 연결 확인 버튼이 있다" caption="설정 화면(가짜 데이터). 토큰 값은 어디에도 보이지 않는다." %}
 
 ## Graph API 새로 받기
 
