@@ -549,3 +549,15 @@ html[data-theme="dark"] {
   }
 }
 
+
+/* 그림 확대 화면: 커서는 모두 기본 화살표로 두고, 닫기(X) 버튼에서만 손가락 모양으로 바꾼다. */
+.mfp-zoom-out-cur,
+.mfp-zoom-out-cur *,
+.mfp-zoom-out-cur .mfp-arrow,
+.mfp-zoom-out-cur .mfp-image-holder .mfp-figure {
+  cursor: default;
+}
+
+.mfp-zoom-out-cur .mfp-image-holder .mfp-close {
+  cursor: pointer;
+}
