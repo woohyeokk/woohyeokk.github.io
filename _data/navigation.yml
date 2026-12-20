@@ -9,6 +9,6 @@ main:
   - title: "공부·개발 기록"
     url: /study/
     category: study
-  - title: "연구실 논문 세미나"
+  - title: "논문 공부"
     url: /seminar/
     category: seminar

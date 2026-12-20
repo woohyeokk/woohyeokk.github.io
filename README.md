@@ -9,7 +9,7 @@
 - [프로젝트](https://woohyeokk.github.io/projects/)
 - [대내외활동](https://woohyeokk.github.io/activities/)
 - [공부·개발 기록](https://woohyeokk.github.io/study/)
-- [연구실 논문 세미나](https://woohyeokk.github.io/seminar/)
+- [논문 공부](https://woohyeokk.github.io/seminar/)
 
 ## 안내
 

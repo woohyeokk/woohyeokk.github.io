@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "연구실 논문 세미나"
+title: "논문 공부"
 list_category: seminar
 permalink: /seminar/
 ---
