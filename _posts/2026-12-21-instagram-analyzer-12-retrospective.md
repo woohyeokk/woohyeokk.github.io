@@ -9,7 +9,7 @@ permalink: /study/instagram-analyzer-12-retrospective/
 - **이번 단계** 회고 — 만든 것, 일한 방식, 실제 데이터로 확인한 것과 확인하지 못한 것
 - **사용 기술** Python 3.12, Streamlit, SQLite, Instagram Graph API, pytest, Playwright, Claude Code
 
-[기획 글]({{ '/study/instagram-analyzer-00-plan/' | relative_url }})에서 정한 기능을 [11번 글]({{ '/study/instagram-analyzer-11-metrics-backup/' | relative_url }})까지 모두 만들었다. 0번부터 11번까지, 중간에 끼운 9-1번까지 열세 편이다. 이 글은 시리즈의 마지막으로, 무엇이 만들어졌고 어떻게 나눠 일했는지, 실제 데이터를 넣어 보고 달라진 것과 끝내 확인하지 못한 것을 정리한다.
+[기획 글]({{ '/study/instagram-analyzer-00-plan/' | relative_url }})에서 정한 기능을 [11번 글]({{ '/study/instagram-analyzer-11-metrics-backup/' | relative_url }})까지 모두 만들었다. 0번부터 11번까지, 중간에 끼운 9-1번과 10-1번까지 열네 편이다. 이 글은 시리즈의 마지막으로, 무엇이 만들어졌고 어떻게 나눠 일했는지, 실제 데이터를 넣어 보고 달라진 것과 끝내 확인하지 못한 것을 정리한다.
 
 ## 만든 것
 
